@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ...pageMetadata({
       title: `${category.name} | Journal | Caitlyne Corry`,
       description: category.description,
-      path: `/journal/category/${category.slug}`,
+      path: `/writing/category/${category.slug}`,
     }),
     // Empty category pages stay out of search results until they have writing.
     ...(hasArticles ? {} : { robots: { index: false, follow: true } }),
@@ -48,8 +48,8 @@ export default async function CategoryPage({ params }: Props) {
       activeCategory={category.slug}
       crumbs={[
         { label: "Home", href: "/" },
-        { label: "Journal", href: "/journal" },
-        { label: category.name, href: `/journal/category/${category.slug}` },
+        { label: "Journal", href: "/writing" },
+        { label: category.name, href: `/writing/category/${category.slug}` },
       ]}
       emptyMessage="Nothing has been published in this category yet."
     />

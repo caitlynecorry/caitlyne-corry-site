@@ -42,7 +42,7 @@ export function AdminShell({
             </nav>
           </div>
           <div className="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.14em]">
-            <Link href="/journal" target="_blank" className="text-[#5a5247] hover:text-pink-muted">
+            <Link href="/writing" target="_blank" className="text-[#5a5247] hover:text-pink-muted">
               View Journal ↗<span className="sr-only"> (opens in a new tab)</span>
             </Link>
             <SignOutButton />

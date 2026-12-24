@@ -5,35 +5,38 @@
 
 @layer base {
   :root {
-    /* shadcn/ui tokens tuned to the brand */
-    --background: 43 33% 94%;        /* cream  #F6F2EA */
+    /* shadcn/ui tokens mapped to the brand palette */
+    --background: 15 43% 98%;        /* paper  #FBF8F7 */
     --foreground: 33 16% 13%;        /* ink    #26221C */
 
-    --card: 43 33% 94%;
+    --card: 15 43% 98%;
     --card-foreground: 33 16% 13%;
-    --popover: 43 33% 94%;
+    --popover: 15 43% 98%;
     --popover-foreground: 33 16% 13%;
 
-    --primary: 33 16% 13%;           /* ink */
-    --primary-foreground: 43 33% 94%;/* cream */
+    --primary: 33 16% 13%;
+    --primary-foreground: 15 43% 98%;
 
-    --secondary: 359 37% 77%;        /* pink #daaeaf */
+    --secondary: 359 37% 77%;        /* pink   #DAAEAF */
     --secondary-foreground: 33 16% 13%;
 
-    --muted: 43 25% 88%;
-    --muted-foreground: 33 8% 40%;
+    --muted: 0 39% 92%;              /* blush  #F2E4E4 */
+    --muted-foreground: 33 12% 32%;  /* charcoal */
 
-    --accent: 359 37% 77%;           /* pink #daaeaf */
+    --accent: 359 37% 77%;
     --accent-foreground: 33 16% 13%;
 
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 43 33% 94%;
+    --destructive: 357 45% 42%;
+    --destructive-foreground: 15 43% 98%;
 
-    --border: 33 16% 13%;            /* ink hairlines */
+    --border: 33 16% 13%;
     --input: 33 16% 13%;
-    --ring: 359 37% 77%;             /* pink #daaeaf */
+    --ring: 356 36% 63%;             /* pink-muted #C07F84 */
 
-    --radius: 2px;
+    --radius: 0px;
+
+    /* Registration-cross field: one 7px cross per 56px tile */
+    --reg-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 24.5v7M24.5 28h7' stroke='%23C07F84' stroke-width='1' stroke-opacity='.45' fill='none'/%3E%3C/svg%3E");
   }
 }
 
@@ -41,19 +44,78 @@
   * {
     @apply border-border;
   }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
   body {
-    @apply bg-cream text-ink font-grotesk antialiased;
+    @apply bg-paper font-grotesk text-ink antialiased;
+    font-feature-settings: "kern", "liga";
+  }
+  ::selection {
+    @apply bg-pink text-ink;
+  }
+  :focus-visible {
+    outline: 1px solid #26221c;
+    outline-offset: 3px;
   }
 }
 
-/* Shared by the admin editor, draft preview, and published article so all three match */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @layer components {
+  /* The understated text link used for nav, inquiries, and index entries */
+  .text-link {
+    @apply underline decoration-transparent decoration-1 underline-offset-[6px] transition-colors duration-300;
+  }
+  .text-link:hover,
+  .text-link:focus-visible {
+    @apply decoration-pink-muted;
+  }
+
+  /* Small monospace annotations: page numbers, dates, section marks */
+  .annotation {
+    @apply font-mono text-[11px] uppercase leading-none tracking-[0.16em] text-charcoal;
+  }
+
+  /*
+   * Photographic treatment carried over from the original site.
+   * Any image inside .photo becomes monochrome and slightly translucent,
+   * so the surface behind it (pink or paper) shows through.
+   */
+  .photo {
+    @apply relative overflow-hidden bg-pink;
+  }
+  .photo img {
+    filter: grayscale(1) contrast(1.06) brightness(1.04);
+    mix-blend-mode: multiply;
+    opacity: 0.86;
+  }
+  .photo-paper {
+    @apply bg-blush;
+  }
+  .photo-paper img {
+    opacity: 0.78;
+  }
+
+  /* Article body, shared by the admin editor, draft preview, and published article */
   .journal-prose {
-    @apply font-grotesk text-[18px] leading-[1.7] text-ink;
+    @apply font-grotesk text-[19px] leading-[1.68] text-ink;
     overflow-wrap: break-word;
+    hanging-punctuation: first;
   }
   .journal-prose > * + * {
-    margin-top: 1.4em;
+    margin-top: 1.3em;
   }
   .journal-prose p {
     margin-bottom: 0;
@@ -63,12 +125,12 @@
     content: "\00a0";
   }
   .journal-prose h2 {
-    @apply font-grotesk text-[clamp(26px,3.2vw,34px)] font-semibold leading-[1.15] tracking-[-0.01em];
-    margin-top: 2.2em;
+    @apply font-grotesk text-[clamp(24px,2.6vw,30px)] font-medium leading-[1.2] tracking-[-0.01em];
+    margin-top: 2.4em;
   }
   .journal-prose h3 {
-    @apply font-grotesk text-[22px] font-semibold leading-[1.25];
-    margin-top: 1.8em;
+    @apply font-mono text-[12px] font-normal uppercase leading-[1.4] tracking-[0.16em] text-charcoal;
+    margin-top: 2.4em;
   }
   .journal-prose > h2:first-child,
   .journal-prose > h3:first-child {
@@ -80,20 +142,23 @@
   }
   .journal-prose h2 + *,
   .journal-prose h3 + * {
-    margin-top: 0.7em;
+    margin-top: 0.8em;
   }
   .journal-prose a {
-    @apply underline decoration-pink-muted underline-offset-4 hover:text-pink-muted;
+    @apply underline decoration-pink-muted decoration-1 underline-offset-4 transition-colors hover:decoration-ink;
   }
   .journal-prose ul,
   .journal-prose ol {
-    padding-left: 1.4em;
+    padding-left: 1.3em;
   }
   .journal-prose ul {
-    list-style: disc;
+    list-style: square;
   }
   .journal-prose ol {
     list-style: decimal;
+  }
+  .journal-prose li::marker {
+    @apply font-mono text-[0.8em] text-pink-muted;
   }
   .journal-prose li + li {
     margin-top: 0.5em;
@@ -101,38 +166,67 @@
   .journal-prose li > p {
     margin: 0;
   }
+  /* Quotes read as pull quotes: larger, set off by a short pink rule */
   .journal-prose blockquote {
-    @apply border-l border-ink pl-6 italic;
+    @apply relative my-14 pt-6 text-[clamp(23px,2.4vw,28px)] font-medium leading-[1.35] tracking-[-0.01em];
+  }
+  .journal-prose blockquote::before {
+    content: "";
+    @apply absolute left-0 top-0 h-px w-12 bg-pink-muted;
+  }
+  .journal-prose blockquote p + p {
+    margin-top: 0.6em;
   }
   .journal-prose hr {
-    @apply my-12 border-t border-ink/20;
+    @apply my-16 h-px border-0 bg-transparent text-center;
+    overflow: visible;
+  }
+  .journal-prose hr::after {
+    content: "+";
+    @apply relative -top-3 font-mono text-base text-pink-muted;
   }
   .journal-prose img {
     display: block;
-    width: auto;
-    max-width: 100%;
+    width: 100%;
     height: auto;
-    max-height: min(70vh, 560px);
-    margin-left: auto;
-    margin-right: auto;
+    max-height: min(80vh, 720px);
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.04);
+  }
+  /* Footnote markers produced from [^n] in the editor */
+  .journal-prose sup {
+    @apply ml-0.5 font-mono text-[0.62em] leading-none;
+  }
+  .journal-prose sup a {
+    @apply no-underline text-pink-muted hover:text-ink;
+  }
+  .journal-prose .footnotes {
+    @apply mt-6 border-t border-ink/15 pt-6 text-[15px] leading-[1.6] text-charcoal;
+  }
+  .journal-prose .footnotes li {
+    scroll-margin-top: 6rem;
+  }
+  .journal-prose .footnotes li:target {
+    @apply text-ink;
   }
 }
 
 @layer utilities {
-  /* Diagonal hatch used as an image placeholder where no photo exists yet */
+  /* Registration crosses, applied only to selected sections */
+  .reg-field {
+    background-image: var(--reg-cross);
+    background-size: 56px 56px;
+    background-position: -28px -28px;
+  }
+
+  /* Placeholder surface for a photo that hasn't been supplied yet */
   .hatch {
     background: repeating-linear-gradient(
       135deg,
-      #e9e2d4,
-      #e9e2d4 16px,
-      #efe8da 16px,
-      #efe8da 32px
+      #f2e4e4,
+      #f2e4e4 10px,
+      #f7eeee 10px,
+      #f7eeee 20px
     );
-  }
-
-  /* Soft film grain for the hero photograph */
-  .grain {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 160px 160px;
   }
 }

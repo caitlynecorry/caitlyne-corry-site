@@ -140,7 +140,7 @@ export function ArticleEditor({ initial }: { initial: EditableArticle | null }) 
           <div className="flex flex-col gap-1">
             <Label htmlFor="slug">URL slug</Label>
             <div className="flex items-baseline gap-1 border-b border-ink">
-              <span className="shrink-0 font-mono text-sm text-[#8a8074]">/journal/</span>
+              <span className="shrink-0 font-mono text-sm text-[#8a8074]">/writing/</span>
               <Input
                 id="slug"
                 value={form.slug}
@@ -198,7 +198,7 @@ export function ArticleEditor({ initial }: { initial: EditableArticle | null }) 
             {initial ? (
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/20 pt-4 font-grotesk text-sm font-semibold">
                 {isPublished ? (
-                  <Link href={`/journal/${initial.slug}`} target="_blank" className="underline-offset-4 hover:underline">
+                  <Link href={`/writing/${initial.slug}`} target="_blank" className="underline-offset-4 hover:underline">
                     View live ↗<span className="sr-only"> (opens in a new tab)</span>
                   </Link>
                 ) : (

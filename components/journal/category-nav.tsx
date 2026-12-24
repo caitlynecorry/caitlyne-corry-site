@@ -3,9 +3,9 @@ import { CATEGORIES } from "@/lib/journal-shared";
 
 export function CategoryNav({ active }: { active?: string }) {
   const items = [
-    { href: "/journal", label: "All writing", key: undefined },
+    { href: "/writing", label: "All writing", key: undefined },
     ...CATEGORIES.map((c) => ({
-      href: `/journal/category/${c.slug}`,
+      href: `/writing/category/${c.slug}`,
       label: c.name,
       key: c.slug as string,
     })),

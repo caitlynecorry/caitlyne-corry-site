@@ -7,32 +7,32 @@ import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
 
 export const revalidate = 60;
 
-const TITLE = "Journal: Breathwork, the Body & the Nervous System | Caitlyne Corry";
+const TITLE = "Writing | Caitlyne Corry";
 const DESCRIPTION =
-  "Essays and educational writing by Caitlyne Corry on therapeutic breathwork, somatic awareness, the nervous system, trauma, and recovery.";
+  "Essays, long-form articles, and observations by Caitlyne Corry on psychology, literature, philosophy, language, and human behavior.";
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/journal" }),
+  ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/writing" }),
   alternates: {
-    canonical: "/journal",
-    types: { "application/rss+xml": `${SITE_URL}/journal/rss.xml` },
+    canonical: "/writing",
+    types: { "application/rss+xml": `${SITE_URL}/writing/rss.xml` },
   },
 };
 
-export default async function JournalPage() {
+export default async function WritingPage() {
   const articles = await safeRead(getPublishedArticles, []);
 
   const blogJsonLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: `${SITE_NAME} Journal`,
+    name: `${SITE_NAME} Writing`,
     description: DESCRIPTION,
-    url: `${SITE_URL}/journal`,
+    url: `${SITE_URL}/writing`,
     author: { "@type": "Person", name: JOURNAL_AUTHOR, url: `${SITE_URL}/about` },
     blogPost: articles.slice(0, 20).map((a) => ({
       "@type": "BlogPosting",
       headline: a.title,
-      url: `${SITE_URL}/journal/${a.slug}`,
+      url: `${SITE_URL}/writing/${a.slug}`,
       datePublished: a.publishedAt,
       dateModified: a.updatedAt,
     })),
@@ -42,15 +42,10 @@ export default async function JournalPage() {
     <>
       <JsonLd data={blogJsonLd} />
       <JournalListing
-        eyebrow="Journal · Writing"
-        title="Journal"
-        intro="Explorations of breath, the body, and the human experience."
+        title="Writing"
+        intro="Essays, long-form pieces, and observations on how people think, speak, and change their minds. An archive that grows as the work does."
         articles={articles}
-        crumbs={[
-          { label: "Home", href: "/" },
-          { label: "Journal", href: "/journal" },
-        ]}
-        emptyMessage="The first essays are being written. Until then, you can read more about the work itself."
+        emptyMessage="The first essays are being written. In the meantime, the Substack, Undeniably Mine, has more."
       />
     </>
   );

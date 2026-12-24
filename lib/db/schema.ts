@@ -29,6 +29,15 @@ export const journalArticles = pgTable("journal_articles", {
   updatedAt: timestamp("updatedAt").notNull().defaultNow(),
 });
 
+export const inquiries = pgTable("inquiries", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  topic: text("topic").notNull(),
+  message: text("message").notNull(),
+  createdAt: timestamp("createdAt").notNull().defaultNow(),
+});
+
 export const journalSettings = pgTable("journal_settings", {
   id: integer("id").primaryKey().default(1),
   substackUrl: text("substackUrl"),
