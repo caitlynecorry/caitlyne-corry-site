@@ -1,11 +1,9 @@
-import Link from "next/link";
-import { BrandMark } from "@/components/brand-mark";
 import { Photo } from "@/components/photo";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { HOME_INDEX, INTRO } from "@/lib/content";
+import { WorkIndex } from "@/components/work-index";
+import { INTRO } from "@/lib/content";
 import { PHOTOS } from "@/lib/photos";
-import { EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_STATEMENT, SOCIAL, SUBSTACK_NAME, pageMetadata } from "@/lib/site";
+import { EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_STATEMENT, SOCIAL, pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: `${SITE_NAME} | ${SITE_STATEMENT}`,
@@ -25,118 +23,97 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main id="main">
-        <section aria-labelledby="statement" className="reg-field">
-          <div className="mx-auto grid max-w-page grid-cols-12 gap-x-6 px-6 pb-16 pt-10 md:px-12 md:pb-28 md:pt-20">
-            <div className="col-span-12 flex flex-col justify-between gap-16 md:col-span-7 md:pb-4">
-              <p className="annotation animate-rise">Writer / Speaker / Student</p>
-              <h1
-                id="statement"
-                className="animate-rise text-balance font-grotesk text-[clamp(2.75rem,7.2vw,6.75rem)] font-medium leading-[0.98] tracking-[-0.035em] [animation-delay:120ms]"
-              >
-                An ongoing examination of the human condition.
-              </h1>
-            </div>
+      <main id="main" className="relative overflow-x-clip">
+        {/* Geometric detail: one hairline circle that passes behind the headline and the photograph */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 100 100"
+          className="pointer-events-none absolute left-[46%] top-24 hidden h-[46rem] w-[46rem] md:block"
+        >
+          <circle cx="50" cy="50" r="49.6" fill="none" stroke="#C07F84" strokeOpacity="0.55" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        </svg>
 
-            <div className="col-span-10 col-start-3 mt-14 md:col-span-5 md:col-start-8 md:mt-0">
-              <div className="relative md:-mr-12">
-                <Photo asset={PHOTOS.home} className="aspect-[4/5] w-full" sizes="(min-width: 768px) 40vw, 80vw" priority />
-                <Cross className="-left-2.5 -top-2.5" />
-                <Cross className="-right-2.5 -top-2.5 md:right-[calc(0.75rem*-1+3rem)]" />
-                <Cross className="-bottom-2.5 -left-2.5" />
-              </div>
-              <p className="annotation mt-4 flex justify-between">
-                <span>Fig. 1</span>
-                <span>Seattle, Washington</span>
-              </p>
-            </div>
+        <div className="relative mx-auto grid max-w-page grid-cols-12 gap-x-6 gap-y-14 px-6 pb-20 pt-8 md:grid-rows-[auto_auto_1fr] md:gap-y-12 md:px-12 md:pb-24 md:pt-12">
+          <div className="col-span-12 flex flex-col gap-8 md:col-span-8 md:row-start-1">
+            <p className="annotation animate-rise">Caitlyne Corry</p>
+            <h1 className="animate-rise text-balance font-grotesk text-[clamp(2.6rem,6.2vw,5.75rem)] font-medium leading-[0.98] tracking-[-0.035em] [animation-delay:120ms]">
+              <span className="sr-only">Caitlyne Corry. </span>
+              An ongoing examination of the human condition.
+            </h1>
           </div>
-        </section>
 
-        <section aria-labelledby="intro" className="border-t border-ink/15">
-          <div className="mx-auto grid max-w-page grid-cols-12 gap-x-6 gap-y-8 px-6 py-16 md:px-12 md:py-28">
-            <p className="annotation col-span-12 md:col-span-3">Introduction</p>
-            <div className="col-span-12 md:col-span-6 lg:col-span-5">
-              <h2 id="intro" className="mb-8 font-grotesk text-3xl font-medium tracking-[-0.02em] md:text-4xl">
-                {INTRO.greeting}
-              </h2>
-              <div className="flex max-w-measure flex-col gap-5 font-grotesk text-[19px] leading-[1.65] text-ink">
-                {INTRO.paragraphs.map((p) => (
-                  <p key={p} className="text-pretty">
-                    {p}
-                  </p>
-                ))}
-              </div>
-              <Link href="/about" className="text-link mt-10 inline-block font-grotesk text-[15px] decoration-pink-muted">
-                More about Caitlyne
-              </Link>
+          <div className="animate-rise col-span-10 col-start-3 md:col-span-4 md:col-start-9 md:row-span-2 md:row-start-1 md:-mr-12 md:self-start [animation-delay:240ms]">
+            <div className="relative">
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 -left-5 top-5 hidden border border-pink-muted/70 md:block"
+              />
+              <Photo
+                asset={PHOTOS.home}
+                className="aspect-[3/4] w-full"
+                sizes="(min-width: 768px) 32vw, 80vw"
+                priority
+              />
+              <Cross className="-right-2.5 -top-2.5 hidden md:block" />
             </div>
+            <p className="annotation mt-4">Seattle, Washington</p>
           </div>
-        </section>
 
-        <section aria-labelledby="selected" className="border-t border-ink/15">
-          <div className="mx-auto grid max-w-page grid-cols-12 gap-x-6 gap-y-8 px-6 py-16 md:px-12 md:py-24">
-            <h2 id="selected" className="annotation col-span-12 md:col-span-3">
-              Selected work &amp; interests
+          <section
+            aria-labelledby="intro"
+            className="animate-rise col-span-12 md:col-span-7 md:col-start-2 md:row-start-2 [animation-delay:180ms]"
+          >
+            <h2 id="intro" className="mb-6 font-grotesk text-[26px] font-medium tracking-[-0.02em]">
+              {INTRO.greeting}
             </h2>
-            <ul className="col-span-12 md:col-span-9 lg:col-span-8">
-              {HOME_INDEX.map((item, i) => (
-                <li key={item.label} className={`border-ink/15 ${i === 0 ? "border-t" : ""} border-b`}>
-                  <Link href={item.href} className="group flex items-baseline justify-between gap-6 py-6 md:py-8">
-                    <span className="font-grotesk text-[clamp(1.5rem,3.4vw,2.5rem)] font-medium tracking-[-0.02em] transition-colors duration-300 group-hover:text-pink-muted">
-                      {item.label}
-                    </span>
-                    <span className="hidden font-grotesk text-[15px] text-charcoal md:inline">{item.note}</span>
-                    <span
-                      aria-hidden="true"
-                      className="font-mono text-base transition-transform duration-300 group-hover:translate-x-1"
-                    >
-                      &rarr;
-                    </span>
-                  </Link>
-                </li>
+            <div className="flex flex-col gap-4 font-grotesk text-[17px] leading-[1.65] md:block md:columns-2 md:gap-10 md:[&>p]:mb-4 md:[&>p]:break-inside-avoid">
+              {INTRO.paragraphs.map((p) => (
+                <p key={p} className="text-pretty">
+                  {p}
+                </p>
               ))}
-            </ul>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        <section aria-labelledby="elsewhere" className="bg-pink">
-          <div className="mx-auto grid max-w-page grid-cols-12 gap-x-6 gap-y-8 px-6 py-14 md:px-12 md:py-20">
-            <h2 id="elsewhere" className="annotation col-span-12 !text-ink md:col-span-3">
-              Elsewhere
-            </h2>
-            <ul className="col-span-12 flex flex-col gap-4 font-grotesk text-xl md:col-span-9 md:flex-row md:gap-14">
-              <li>
-                <a href={SOCIAL.linkedin.href} target="_blank" rel="noreferrer" className="text-link decoration-ink">
-                  LinkedIn
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-              <li>
-                <a href={SOCIAL.substack.href} target="_blank" rel="noreferrer" className="text-link decoration-ink">
-                  Substack, {SUBSTACK_NAME}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${EMAIL}`} className="text-link decoration-ink">
-                  Email
-                </a>
-              </li>
-            </ul>
-          </div>
-        </section>
+          <section
+            aria-labelledby="work"
+            className="col-span-12 flex flex-col gap-8 md:col-span-4 md:col-start-9 md:row-start-3"
+          >
+            <div className="flex flex-col gap-4">
+              <h2 id="work" className="annotation">
+                Explore my work
+              </h2>
+              <WorkIndex />
+            </div>
+            <div className="flex flex-col gap-3">
+              <h2 className="annotation">Elsewhere</h2>
+              <ul className="flex flex-wrap items-baseline gap-x-3 font-grotesk text-[17px]">
+                <li>
+                  <a href={SOCIAL.linkedin.href} target="_blank" rel="noreferrer" className="text-link decoration-pink-muted">
+                    LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+                <li aria-hidden="true" className="text-pink-muted">&middot;</li>
+                <li>
+                  <a href={SOCIAL.substack.href} target="_blank" rel="noreferrer" className="text-link decoration-pink-muted">
+                    Substack<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+                <li aria-hidden="true" className="text-pink-muted">&middot;</li>
+                <li>
+                  <a href={`mailto:${EMAIL}`} className="text-link decoration-pink-muted">
+                    Email
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </section>
 
-        <section aria-label="Closing" className="reg-field">
-          <div className="mx-auto flex max-w-page flex-col items-start gap-10 px-6 py-24 md:flex-row md:items-end md:justify-between md:px-12 md:py-40">
-            <p className="font-grotesk text-[clamp(2rem,5vw,4.5rem)] font-medium leading-none tracking-[-0.03em]">
-              {INTRO.closing}
-            </p>
-            <BrandMark className="h-14 w-14 text-ink md:h-20 md:w-20" title="Caitlyne Corry, profile mark" />
-          </div>
-        </section>
+          <p className="col-span-12 self-end font-grotesk text-[clamp(1.75rem,3.6vw,3.25rem)] font-medium italic leading-none tracking-[-0.03em] md:col-span-7 md:col-start-2 md:row-start-3">
+            {INTRO.closing}
+          </p>
+        </div>
       </main>
-      <SiteFooter folio="p. 01" />
     </>
   );
 }

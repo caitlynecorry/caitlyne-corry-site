@@ -28,7 +28,7 @@ export default async function WritingPage() {
     name: `${SITE_NAME} Writing`,
     description: DESCRIPTION,
     url: `${SITE_URL}/writing`,
-    author: { "@type": "Person", name: JOURNAL_AUTHOR, url: `${SITE_URL}/about` },
+    author: { "@type": "Person", name: JOURNAL_AUTHOR, url: `${SITE_URL}` },
     blogPost: articles.slice(0, 20).map((a) => ({
       "@type": "BlogPosting",
       headline: a.title,

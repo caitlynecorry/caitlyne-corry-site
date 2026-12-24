@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: title },
     description,
     alternates: { canonical: path },
-    authors: [{ name: JOURNAL_AUTHOR, url: `${SITE_URL}/about` }],
+    authors: [{ name: JOURNAL_AUTHOR, url: `${SITE_URL}` }],
     openGraph: {
       type: "article",
       title,
@@ -81,7 +81,7 @@ export default async function ArticlePage({ params }: Props) {
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
-    author: { "@type": "Person", name: JOURNAL_AUTHOR, url: `${SITE_URL}/about` },
+    author: { "@type": "Person", name: JOURNAL_AUTHOR, url: `${SITE_URL}` },
     publisher: { "@type": "Person", name: JOURNAL_AUTHOR, url: SITE_URL },
     articleSection: category?.name,
     ...(article.featuredImageUrl ? { image: [article.featuredImageUrl] } : {}),
@@ -119,7 +119,7 @@ export default async function ArticlePage({ params }: Props) {
               <p className="annotation flex flex-wrap gap-x-6 gap-y-2 border-t border-ink/15 pt-5">
                 <span>
                   By{" "}
-                  <Link href="/about" rel="author" className="text-link text-ink">
+                  <Link href="/" rel="author" className="text-link text-ink">
                     {JOURNAL_AUTHOR}
                   </Link>
                 </span>

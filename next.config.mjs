@@ -23,15 +23,19 @@ const nextConfig = {
     ];
   },
   async redirects() {
-    // Legacy breathwork-era URLs consolidate into the new structure.
+    // The site is a single page; every former page folds into it.
     return [
-      { source: "/the-work", destination: "/work/private", permanent: true },
-      { source: "/breathwork", destination: "/work/private", permanent: true },
-      { source: "/offerings", destination: "/work/private", permanent: true },
-      { source: "/online-breathwork", destination: "/work/private", permanent: true },
-      { source: "/seattle-breathwork", destination: "/work/private", permanent: true },
-      { source: "/events", destination: "/work/private", permanent: true },
-      { source: "/live-stream", destination: "/work/private", permanent: true },
+      { source: "/about", destination: "/", permanent: true },
+      { source: "/contact", destination: "/", permanent: true },
+      { source: "/work", destination: "/", permanent: true },
+      { source: "/work/private", destination: "/", permanent: true },
+      { source: "/the-work", destination: "/", permanent: true },
+      { source: "/breathwork", destination: "/", permanent: true },
+      { source: "/offerings", destination: "/", permanent: true },
+      { source: "/online-breathwork", destination: "/", permanent: true },
+      { source: "/seattle-breathwork", destination: "/", permanent: true },
+      { source: "/events", destination: "/", permanent: true },
+      { source: "/live-stream", destination: "/", permanent: true },
       { source: "/journal", destination: "/writing", permanent: true },
       { source: "/journal/:path*", destination: "/writing/:path*", permanent: true },
     ];

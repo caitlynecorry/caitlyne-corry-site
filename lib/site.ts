@@ -18,15 +18,6 @@ export const SOCIAL = {
 
 export const SUBSTACK_NAME = "Undeniably Mine";
 
-export const NAV = [
-  { href: "/about", label: "About" },
-  { href: "/writing", label: "Writing" },
-  { href: "/work", label: "Work" },
-  { href: "/contact", label: "Contact" },
-] as const;
-
-export type NavHref = (typeof NAV)[number]["href"];
-
 // Vercel sets VERCEL_ENV to "preview" or "development" outside production;
 // those deployments must stay out of search indexes.
 export const IS_INDEXABLE =
@@ -35,14 +26,7 @@ export const IS_INDEXABLE =
 /** Development placeholders (e.g. sample essay rows) render only outside production. */
 export const SHOW_PLACEHOLDERS = process.env.VERCEL_ENV !== "production" && process.env.NODE_ENV !== "production";
 
-export const PUBLIC_ROUTES = [
-  "/",
-  "/about",
-  "/writing",
-  "/work",
-  "/work/private",
-  "/contact",
-] as const;
+export const PUBLIC_ROUTES = ["/", "/writing"] as const;
 
 export function pageMetadata({
   title,
