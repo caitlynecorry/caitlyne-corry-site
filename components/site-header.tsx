@@ -18,7 +18,9 @@ export function SiteHeader(_props: { active?: string } = {}) {
         className="font-grotesk text-[17px] font-medium tracking-[-0.01em] text-ink"
         aria-label="Caitlyne Corry, home"
       >
-        caitlyne corry<span className="text-pink-muted">.</span>
+        <span className="whitespace-nowrap">
+          caitlyne corry<span className="text-pink-muted">.</span>
+        </span>
       </Link>
 
       <nav aria-label="Primary">
