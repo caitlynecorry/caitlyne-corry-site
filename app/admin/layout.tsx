@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: { absolute: "Journal Admin | Caitlyne Corry" },
+  title: { absolute: "Caitlyne Corry" },
   robots: { index: false, follow: false },
 };
 
