@@ -22,7 +22,7 @@ const spaceMono = Space_Mono({
 const ebGaramond = EB_Garamond({
   subsets: ["latin"],
   weight: "500",
-  style: "normal",
+  style: ["normal", "italic"],
   variable: "--font-garamond",
   display: "swap",
 });
