@@ -19,7 +19,7 @@ export default function HomePage() {
       <main id="main" className="relative overflow-x-clip">
         <div className="relative mx-auto grid max-w-page grid-cols-12 gap-x-6 gap-y-14 px-6 pb-20 pt-8 md:grid-rows-[auto_auto_1fr] md:gap-y-12 md:px-12 md:pb-24 md:pt-12">
           <div className="col-span-12 md:col-span-8 md:row-start-1">
-            <h1 className="animate-rise text-balance font-grotesk text-[clamp(2.6rem,6.2vw,5.75rem)] font-medium leading-[0.98] tracking-[-0.035em] [animation-delay:120ms]">
+            <h1 className="animate-rise text-balance font-grotesk text-[clamp(2.25rem,5vw,4.5rem)] font-medium leading-[0.98] tracking-[-0.035em] [animation-delay:120ms]">
               <span className="sr-only">Caitlyne Corry. </span>
               An ongoing examination of the human condition.
             </h1>
@@ -37,7 +37,7 @@ export default function HomePage() {
 
           <section
             aria-labelledby="intro"
-            className="animate-rise col-span-12 md:col-span-7 md:col-start-2 md:row-start-2 [animation-delay:180ms]"
+            className="animate-rise col-span-12 md:col-span-7 md:col-start-1 md:row-start-2 [animation-delay:180ms]"
           >
             <h2 id="intro" className="mb-6 font-grotesk text-[26px] font-medium tracking-[-0.02em]">
               {INTRO.greeting.slice(0, INTRO.greeting.indexOf("I'm"))}
