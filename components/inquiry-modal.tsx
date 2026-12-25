@@ -228,7 +228,7 @@ function SubmitButton() {
 }
 
 export function WorkWithMeButton({
-  className = "text-link decoration-ink",
+  className = "group/arrow inline-flex h-9 w-9 items-center justify-start text-ink transition-colors hover:text-pink-muted focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-pink-muted",
   topic,
 }: {
   className?: string;
@@ -237,7 +237,19 @@ export function WorkWithMeButton({
   const context = useContext(InquiryContext);
   return (
     <button type="button" onClick={() => context?.open(topic)} aria-haspopup="dialog" className={className}>
-      Work With Me
+      <span className="sr-only">Work With Me</span>
+      <svg
+        viewBox="0 0 24 12"
+        width="24"
+        height="12"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        aria-hidden="true"
+        className="transition-transform duration-300 group-hover/arrow:translate-x-1"
+      >
+        <path d="M0 6h22M17 1l5 5-5 5" />
+      </svg>
     </button>
   );
 }
