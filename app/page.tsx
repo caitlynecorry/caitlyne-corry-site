@@ -43,7 +43,7 @@ export default function HomePage() {
               {INTRO.greeting.slice(0, INTRO.greeting.indexOf("I'm"))}
               <span className="text-pink-muted">{INTRO.greeting.slice(INTRO.greeting.indexOf("I'm"))}</span>
             </h2>
-            <div className="flex flex-col gap-4 font-grotesk text-[17px] leading-[1.65] md:block md:columns-2 md:gap-10 md:[&>p]:mb-4 md:[&>p]:break-inside-avoid">
+            <div className="flex max-w-[34rem] flex-col gap-4 font-grotesk text-[17px] leading-[1.65]">
               {INTRO.paragraphs.map((p) => (
                 <p key={p} className="text-pretty">
                   {p}
