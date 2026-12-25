@@ -7,7 +7,7 @@ export const INTRO = {
   paragraphs: [
     "I'm a writer, speaker, and student at the University of Washington.",
     "My work explores human behavior, the complexities of lived experience, and the power of language to influence how we think.",
-    "Professionally, I bring these interests into writing, education, strategic communication, and program development.",
+    "My professional experience spans SEO and content writing, strategic communication, education, and program development. I work with individuals, brands, and organizations to translate ideas into compelling content and meaningful experiences.",
   ],
   closing: "Perpetually a student.",
 };
