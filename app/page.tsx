@@ -11,6 +11,8 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
+const GREETING_SPLIT = INTRO.greeting.indexOf("I'm");
+
 function Cross({ className = "" }: { className?: string }) {
   return (
     <span aria-hidden="true" className={`absolute font-mono text-[13px] leading-none text-pink-muted ${className}`}>
@@ -34,8 +36,7 @@ export default function HomePage() {
         </svg>
 
         <div className="relative mx-auto grid max-w-page grid-cols-12 gap-x-6 gap-y-14 px-6 pb-20 pt-8 md:grid-rows-[auto_auto_1fr] md:gap-y-12 md:px-12 md:pb-24 md:pt-12">
-          <div className="col-span-12 flex flex-col gap-8 md:col-span-8 md:row-start-1">
-            <p className="annotation animate-rise">Caitlyne Corry</p>
+          <div className="col-span-12 md:col-span-8 md:row-start-1">
             <h1 className="animate-rise text-balance font-grotesk text-[clamp(2.6rem,6.2vw,5.75rem)] font-medium leading-[0.98] tracking-[-0.035em] [animation-delay:120ms]">
               <span className="sr-only">Caitlyne Corry. </span>
               An ongoing examination of the human condition.
@@ -64,7 +65,8 @@ export default function HomePage() {
             className="animate-rise col-span-12 md:col-span-7 md:col-start-2 md:row-start-2 [animation-delay:180ms]"
           >
             <h2 id="intro" className="mb-6 font-grotesk text-[26px] font-medium tracking-[-0.02em]">
-              {INTRO.greeting}
+              {INTRO.greeting.slice(0, GREETING_SPLIT)}
+              <span className="text-pink-muted">{INTRO.greeting.slice(GREETING_SPLIT)}</span>
             </h2>
             <div className="flex flex-col gap-4 font-grotesk text-[17px] leading-[1.65] md:block md:columns-2 md:gap-10 md:[&>p]:mb-4 md:[&>p]:break-inside-avoid">
               {INTRO.paragraphs.map((p) => (

@@ -14,7 +14,7 @@ export function SiteHeader(_props: { active?: string } = {}) {
           caitlyne corry<span className="text-pink-muted">.</span>
         </span>
       </Link>
-      <BrandMark className="h-8 w-8 text-ink" title="Caitlyne Corry, profile mark" />
+      <BrandMark className="h-10 w-10 text-ink" title="Caitlyne Corry, profile mark" />
     </header>
   );
 }
