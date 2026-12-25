@@ -44,10 +44,10 @@ export type ArticleInput = z.input<typeof articleSchema>;
 function refreshJournal(slugs: string[]) {
   revalidateTag(JOURNAL_TAG);
   revalidatePath("/");
-  revalidatePath("/journal");
-  revalidatePath("/journal/category/[category]", "page");
+  revalidatePath("/writing");
+  revalidatePath("/writing/category/[category]", "page");
   revalidatePath("/sitemap.xml");
-  for (const slug of slugs) revalidatePath(`/journal/${slug}`);
+  for (const slug of slugs) revalidatePath(`/writing/${slug}`);
 }
 
 export async function saveArticle(input: ArticleInput): Promise<ActionResult> {
@@ -190,7 +190,7 @@ export async function saveSettings(substackUrl: string): Promise<ActionResult> {
     });
 
   refreshJournal([]);
-  revalidatePath("/journal/[slug]", "page");
+  revalidatePath("/writing/[slug]", "page");
   revalidatePath("/admin/settings");
   return { ok: true };
 }

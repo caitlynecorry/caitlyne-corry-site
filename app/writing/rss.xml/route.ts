@@ -18,7 +18,7 @@ export async function GET() {
 
   const items = articles
     .map((a) => {
-      const url = `${SITE_URL}/journal/${a.slug}`;
+      const url = `${SITE_URL}/writing/${a.slug}`;
       const category = getCategory(a.category)?.name;
       return `    <item>
       <title>${escapeXml(a.title)}</title>
@@ -37,10 +37,10 @@ export async function GET() {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>${escapeXml(`${SITE_NAME} — Journal`)}</title>
-    <link>${SITE_URL}/journal</link>
+    <link>${SITE_URL}/writing</link>
     <description>Explorations of breath, the body, and the human experience.</description>
     <language>en-us</language>
-    <atom:link href="${SITE_URL}/journal/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="${SITE_URL}/writing/rss.xml" rel="self" type="application/rss+xml" />
 ${items}
   </channel>
 </rss>

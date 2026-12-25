@@ -69,7 +69,7 @@ export default async function AdminArticlesPage() {
                   </div>
                   <Link
                     href={`/admin/articles/${a.id}`}
-                    className="truncate font-grotesk text-xl font-semibold hover:text-pink-muted"
+                    className="truncate font-grotesk text-xl font-semibold hover:text-charcoal"
                   >
                     {a.title}
                   </Link>
@@ -79,7 +79,7 @@ export default async function AdminArticlesPage() {
                     Edit
                   </Link>
                   {a.status === "published" ? (
-                    <Link href={`/journal/${a.slug}`} target="_blank" className="underline-offset-4 hover:underline">
+                    <Link href={`/writing/${a.slug}`} target="_blank" className="underline-offset-4 hover:underline">
                       View ↗<span className="sr-only"> (opens in a new tab)</span>
                     </Link>
                   ) : (

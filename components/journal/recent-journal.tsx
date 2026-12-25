@@ -22,7 +22,7 @@ export async function RecentJournal() {
           </h2>
         </div>
         <Link
-          href="/journal"
+          href="/writing"
           className="font-grotesk text-sm font-semibold underline-offset-4 hover:underline"
         >
           All writing →

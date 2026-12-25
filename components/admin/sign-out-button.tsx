@@ -18,7 +18,7 @@ export function SignOutButton() {
         router.push("/admin/sign-in");
         router.refresh();
       }}
-      className="uppercase text-ink hover:text-pink-muted disabled:opacity-50"
+      className="uppercase text-ink hover:text-charcoal disabled:opacity-50"
     >
       {pending ? "Signing out…" : "Sign out"}
     </button>

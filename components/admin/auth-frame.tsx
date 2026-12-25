@@ -20,7 +20,7 @@ export function AuthFrame({
           <p className="m-0 font-grotesk text-base leading-[1.6] text-[#5a5247]">{intro}</p>
         </div>
         {children}
-        <Link href="/" className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5a5247] hover:text-pink-muted">
+        <Link href="/" className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5a5247] hover:text-charcoal">
           ← Back to the site
         </Link>
       </div>

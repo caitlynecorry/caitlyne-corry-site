@@ -4,32 +4,50 @@ export const JOURNAL_AUTHOR = "Caitlyne Corry";
 
 export const CATEGORIES = [
   {
+    slug: "essays",
+    name: "Essays",
+    description: "Personal and critical essays on human behavior, language, and lived experience.",
+    service: { label: "Writing collaborations", href: "/#work" },
+  },
+  {
+    slug: "long-form",
+    name: "Long-form",
+    description: "Longer articles that follow a question for as far as it goes.",
+    service: { label: "Writing collaborations", href: "/#work" },
+  },
+  {
+    slug: "observations",
+    name: "Cultural & psychological observations",
+    description: "Shorter notes on culture, psychology, and the habits of attention.",
+    service: { label: "Writing collaborations", href: "/#work" },
+  },
+  {
     slug: "therapeutic-breathwork",
     name: "Therapeutic Breathwork",
     description:
       "Exploring therapeutic breathwork, the relationship between mind and body, and what becomes possible through curiosity, awareness, and conscious connection.",
-    service: { label: "Explore Therapeutic Breathwork", href: "/breathwork" },
+    service: { label: "Private engagements", href: "/#work" },
   },
   {
     slug: "nervous-system",
     name: "The Nervous System",
     description:
       "Breathwork and the nervous system: regulation, capacity, and the everyday ways the body responds to stress and safety.",
-    service: { label: "See offerings", href: "/offerings" },
+    service: { label: "Private engagements", href: "/#work" },
   },
   {
     slug: "trauma-and-the-body",
     name: "Trauma & The Body",
     description:
       "Somatic awareness, trauma, and recovery: how experience lives in the body, and how breath can meet it with care.",
-    service: { label: "Explore Therapeutic Breathwork", href: "/breathwork" },
+    service: { label: "Private engagements", href: "/#work" },
   },
   {
     slug: "reflections",
     name: "Reflections",
     description:
       "Personal reflections on breath, the body, and the human experience.",
-    service: { label: "About Caitlyne", href: "/about" },
+    service: { label: "About Caitlyne", href: "/" },
   },
 ] as const;
 
@@ -50,13 +68,7 @@ export const RESERVED_SLUGS = ["category", "rss", "feed", "admin"];
 
 /** Pages offered as quick internal links in the article editor. */
 export const INTERNAL_LINKS = [
-  { label: "Therapeutic Breathwork", href: "/breathwork" },
-  { label: "Offerings", href: "/offerings" },
-  { label: "Seattle Breathwork", href: "/seattle-breathwork" },
-  { label: "Online Breathwork", href: "/online-breathwork" },
-  { label: "Events", href: "/events" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", href: "/" },
   { label: "Book a session", href: BOOKING_URL },
 ];
 

@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
-import { Familjen_Grotesk, Poppins, Questrial, Space_Mono } from "next/font/google";
-import { IS_INDEXABLE, SITE_NAME, SITE_URL } from "@/lib/site";
+import type { Metadata, Viewport } from "next";
+import { EB_Garamond, Hanken_Grotesk, Space_Mono } from "next/font/google";
+import { IS_INDEXABLE, SITE_DESCRIPTION, SITE_NAME, SITE_STATEMENT, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const familjen = Familjen_Grotesk({
+// Stand-in for PP Neue Montreal until the licensed font files are available.
+const grotesk = Hanken_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-grotesk",
   display: "swap",
 });
@@ -17,44 +19,46 @@ const spaceMono = Space_Mono({
   display: "swap",
 });
 
-const questrial = Questrial({
+const ebGaramond = EB_Garamond({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-questrial",
-  display: "swap",
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: "700",
-  variable: "--font-poppins",
+  weight: "500",
+  style: "normal",
+  variable: "--font-garamond",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Caitlyne Corry | Therapeutic Breathwork, In Person & Online",
+    default: `${SITE_NAME} | ${SITE_STATEMENT}`,
     template: "%s | Caitlyne Corry",
   },
-  description:
-    "Therapeutic breathwork with Caitlyne Corry: conscious connected breathing, somatic tools, and integration, with sessions in Seattle and online.",
+  description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  robots: IS_INDEXABLE
-    ? { index: true, follow: true }
-    : { index: false, follow: false },
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  openGraph: {
+    siteName: SITE_NAME,
+    locale: "en_US",
+    type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${SITE_NAME}. ${SITE_STATEMENT}` }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "32x32" }],
+    apple: "/apple-touch-icon.png",
+  },
+  robots: IS_INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: "#FBF8F7",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${familjen.variable} ${spaceMono.variable} ${questrial.variable} ${poppins.variable} scroll-smooth bg-cream`}
-    >
+    <html lang="en" className={`${grotesk.variable} ${spaceMono.variable} ${ebGaramond.variable} scroll-smooth bg-paper`}>
       <body>{children}</body>
     </html>
   );

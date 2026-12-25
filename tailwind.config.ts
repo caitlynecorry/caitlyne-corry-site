@@ -10,14 +10,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Brand palette — "Form Follows Silence" (soft-pink direction)
-        cream: "#F6F2EA",
+        // Brand palette. The two pinks and ink are carried over unchanged
+        // from the original caitlynecorry.com; everything else is neutral.
+        paper: "#FBF8F7",
         ink: "#26221C",
-        pink: "#daaeaf",
-        "pink-deep": "#daaeaf",
+        charcoal: "#5A5247",
+        pink: "#DAAEAF",
+        "pink-deep": "#DAAEAF",
         "pink-muted": "#C07F84",
-        sand: "#E9E2D4",
-        "sand-2": "#EFE8DA",
+        blush: "#F2E4E4",
+        // Legacy aliases still used by the admin screens
+        cream: "#FBF8F7",
+        sand: "#F2E4E4",
+        "sand-2": "#F7EEEE",
         // shadcn/ui semantic tokens (mapped to brand)
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -56,8 +61,10 @@ const config: Config = {
       fontFamily: {
         grotesk: ["var(--font-grotesk)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
-        questrial: ["var(--font-questrial)", "system-ui", "sans-serif"],
-        poppins: ["var(--font-poppins)", "system-ui", "sans-serif"],
+      },
+      maxWidth: {
+        measure: "34rem",
+        page: "88rem",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -65,13 +72,13 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
-        ticker: {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-50%)" },
+        rise: {
+          from: { opacity: "0", transform: "translateY(6px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
       },
       animation: {
-        ticker: "ticker 42s linear infinite",
+        rise: "rise 700ms cubic-bezier(0.2, 0.6, 0.2, 1) both",
       },
     },
   },

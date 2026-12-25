@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = PUBLIC_ROUTES.map((route) => ({
     url: route === "/" ? `${SITE_URL}/` : `${SITE_URL}${route}`,
     lastModified,
-    changeFrequency: route === "/events" || route === "/journal" ? "weekly" : "monthly",
+    changeFrequency: route === "/writing" ? "weekly" : "monthly",
     priority: route === "/" ? 1 : 0.8,
   }));
 
@@ -20,14 +20,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const categoryRoutes: MetadataRoute.Sitemap = CATEGORIES.filter((c) =>
     articles.some((a) => a.category === c.slug)
   ).map((c) => ({
-    url: `${SITE_URL}/journal/category/${c.slug}`,
+    url: `${SITE_URL}/writing/category/${c.slug}`,
     lastModified,
     changeFrequency: "weekly",
     priority: 0.5,
   }));
 
   const articleRoutes: MetadataRoute.Sitemap = articles.map((a) => ({
-    url: `${SITE_URL}/journal/${a.slug}`,
+    url: `${SITE_URL}/writing/${a.slug}`,
     lastModified: new Date(a.updatedAt),
     changeFrequency: "monthly",
     priority: 0.7,

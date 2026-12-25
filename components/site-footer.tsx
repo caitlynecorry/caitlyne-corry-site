@@ -1,85 +1,43 @@
 import Link from "next/link";
+import { EMAIL, SOCIAL } from "@/lib/site";
 
-const INSTAGRAM = "https://www.instagram.com/caitlynecorry/";
-const LINKEDIN = "https://www.linkedin.com/feed/";
-const SUBSTACK = "https://substack.com/@caitlynecorry";
-
-/**
- * Full footer — used on the Home page. Three meta columns + big "Let's Connect".
- */
-export function SiteFooterFull() {
+export function SiteFooter({ folio }: { folio?: string }) {
   return (
-    <footer className="bg-ink px-6 pb-11 pt-20 text-cream md:px-11">
-      <h2 className="m-0 font-grotesk text-[clamp(56px,9vw,96px)] font-bold uppercase leading-[0.88] tracking-[-0.035em]">
-        Let&rsquo;s
-        <br />
-        Connect
-      </h2>
-      <div className="mt-12 flex flex-wrap items-end justify-between gap-8">
-        <div className="flex flex-wrap gap-[60px]">
-          <div>
-            <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-pink-deep">
+    <footer className="mx-auto w-full max-w-page px-6 pb-10 md:px-12">
+      <div className="flex flex-col gap-8 border-t border-ink/15 pt-8 md:flex-row md:items-end md:justify-between">
+        <p className="font-grotesk text-[15px] leading-snug text-charcoal">
+          Caitlyne Corry
+          <br />
+          Seattle, Washington
+        </p>
+
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 font-grotesk text-[15px]">
+          <li>
+            <a href={`mailto:${EMAIL}`} className="text-link">
               Email
-            </div>
-            <Link href="/contact" className="font-grotesk text-[17px]">
-              caitlynecorry@gmail.com
-            </Link>
-          </div>
-          <div>
-            <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-pink-deep">
-              Studio
-            </div>
-            <div className="font-grotesk text-[17px]">
-              Seattle, WA — United States
-            </div>
-          </div>
-          <div>
-            <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-pink-deep">
-              Social
-            </div>
-            <div className="flex gap-4 font-grotesk text-[17px]">
-              <a href={INSTAGRAM}>Instagram</a>
-              <a href={LINKEDIN}>LinkedIn</a>
-              <a href={SUBSTACK}>Substack</a>
-            </div>
-          </div>
+            </a>
+          </li>
+          {Object.values(SOCIAL).map((s) => (
+            <li key={s.href}>
+              <a href={s.href} className="text-link" target="_blank" rel="noreferrer">
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-6">
+          {folio ? <span className="annotation">{folio}</span> : null}
+          <span className="annotation">&copy; {new Date().getFullYear()}</span>
+          <Link href="/admin" className="sr-only focus:not-sr-only focus:annotation">
+            Admin
+          </Link>
         </div>
       </div>
-      <FooterBaseline />
     </footer>
   );
 }
 
-/**
- * Compact footer — used on inner content pages (About, Offerings, The Work).
- */
-export function SiteFooterCompact() {
-  return (
-    <footer className="bg-ink px-6 pb-11 pt-[70px] text-cream md:px-11">
-      <div className="flex flex-wrap items-end justify-between gap-8">
-        <h2 className="m-0 font-grotesk text-[clamp(44px,8vw,72px)] font-bold uppercase leading-[0.88] tracking-[-0.03em]">
-          Let&rsquo;s
-          <br />
-          Connect
-        </h2>
-        <div className="text-right font-grotesk text-base leading-[1.9]">
-          <Link href="/contact">caitlynecorry@gmail.com</Link>
-          <br />
-          Seattle, WA — United States
-          <br />
-          <a href={INSTAGRAM}>Instagram</a> · <a href={LINKEDIN}>LinkedIn</a> · <a href={SUBSTACK}>Substack</a>
-        </div>
-      </div>
-      <FooterBaseline />
-    </footer>
-  );
-}
-
-function FooterBaseline() {
-  return (
-    <div className="mt-14 flex justify-between border-t border-cream/20 pt-6 font-mono text-[11px] uppercase tracking-[0.1em] text-[#b7ad9d]">
-      <span>Caitlyne Corry — Breathwork Facilitator</span>
-      <span>© 2026 — Form Follows Silence</span>
-    </div>
-  );
-}
+/** Older routes still import these names. */
+export const SiteFooterFull = SiteFooter;
+export const SiteFooterCompact = SiteFooter;

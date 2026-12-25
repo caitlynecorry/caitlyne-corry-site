@@ -12,7 +12,7 @@ export function ArticleMeta({ article }: { article: ArticleSummary }) {
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#8a8074]">
       {category ? (
         <Link
-          href={`/journal/category/${category.slug}`}
+          href={`/writing/category/${category.slug}`}
           className="relative z-10 text-pink-muted transition-colors hover:text-ink"
         >
           {category.name}
@@ -50,7 +50,7 @@ export function ArticleCard({
       <ArticleMeta article={article} />
       <Heading className="m-0 text-balance font-grotesk text-[26px] font-semibold leading-[1.1] tracking-[-0.01em]">
         <Link
-          href={`/journal/${article.slug}`}
+          href={`/writing/${article.slug}`}
           className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
         >
           {article.title}
@@ -117,7 +117,7 @@ export function FeaturedArticle({ article }: { article: ArticleSummary }) {
         <ArticleMeta article={article} />
         <h2 className="m-0 max-w-[760px] text-balance font-grotesk text-[clamp(32px,4.4vw,52px)] font-semibold leading-[1.02] tracking-[-0.02em]">
           <Link
-            href={`/journal/${article.slug}`}
+            href={`/writing/${article.slug}`}
             className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
           >
             {article.title}

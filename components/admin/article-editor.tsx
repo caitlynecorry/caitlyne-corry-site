@@ -105,7 +105,7 @@ export function ArticleEditor({ initial }: { initial: EditableArticle | null }) 
     >
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="flex flex-col gap-3">
-          <Link href="/admin" className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5a5247] hover:text-pink-muted">
+          <Link href="/admin" className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5a5247] hover:text-charcoal">
             ← All articles
           </Link>
           <h1 className="m-0 font-grotesk text-[clamp(30px,4vw,44px)] font-semibold leading-[1] tracking-[-0.02em]">
@@ -140,7 +140,7 @@ export function ArticleEditor({ initial }: { initial: EditableArticle | null }) 
           <div className="flex flex-col gap-1">
             <Label htmlFor="slug">URL slug</Label>
             <div className="flex items-baseline gap-1 border-b border-ink">
-              <span className="shrink-0 font-mono text-sm text-[#8a8074]">/journal/</span>
+              <span className="shrink-0 font-mono text-sm text-[#8a8074]">/writing/</span>
               <Input
                 id="slug"
                 value={form.slug}
@@ -198,7 +198,7 @@ export function ArticleEditor({ initial }: { initial: EditableArticle | null }) 
             {initial ? (
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/20 pt-4 font-grotesk text-sm font-semibold">
                 {isPublished ? (
-                  <Link href={`/journal/${initial.slug}`} target="_blank" className="underline-offset-4 hover:underline">
+                  <Link href={`/writing/${initial.slug}`} target="_blank" className="underline-offset-4 hover:underline">
                     View live ↗<span className="sr-only"> (opens in a new tab)</span>
                   </Link>
                 ) : (
