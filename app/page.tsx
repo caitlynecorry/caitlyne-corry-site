@@ -11,8 +11,6 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-const GREETING_SPLIT = INTRO.greeting.indexOf("I'm");
-
 function Cross({ className = "" }: { className?: string }) {
   return (
     <span aria-hidden="true" className={`absolute font-mono text-[13px] leading-none text-pink-muted ${className}`}>
@@ -65,8 +63,7 @@ export default function HomePage() {
             className="animate-rise col-span-12 md:col-span-7 md:col-start-2 md:row-start-2 [animation-delay:180ms]"
           >
             <h2 id="intro" className="mb-6 font-grotesk text-[26px] font-medium tracking-[-0.02em]">
-              {INTRO.greeting.slice(0, GREETING_SPLIT)}
-              <span className="text-pink-muted">{INTRO.greeting.slice(GREETING_SPLIT)}</span>
+              {INTRO.greeting}
             </h2>
             <div className="flex flex-col gap-4 font-grotesk text-[17px] leading-[1.65] md:block md:columns-2 md:gap-10 md:[&>p]:mb-4 md:[&>p]:break-inside-avoid">
               {INTRO.paragraphs.map((p) => (
@@ -91,19 +88,19 @@ export default function HomePage() {
               <h2 className="annotation">Elsewhere</h2>
               <ul className="flex flex-wrap items-baseline gap-x-3 font-grotesk text-[17px]">
                 <li>
-                  <a href={SOCIAL.linkedin.href} target="_blank" rel="noreferrer" className="text-link decoration-pink-muted">
+                  <a href={SOCIAL.linkedin.href} target="_blank" rel="noreferrer" className="text-link decoration-ink">
                     LinkedIn<span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </li>
-                <li aria-hidden="true" className="text-pink-muted">&middot;</li>
+                <li aria-hidden="true" className="text-charcoal">&middot;</li>
                 <li>
-                  <a href={SOCIAL.substack.href} target="_blank" rel="noreferrer" className="text-link decoration-pink-muted">
+                  <a href={SOCIAL.substack.href} target="_blank" rel="noreferrer" className="text-link decoration-ink">
                     Substack<span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </li>
-                <li aria-hidden="true" className="text-pink-muted">&middot;</li>
+                <li aria-hidden="true" className="text-charcoal">&middot;</li>
                 <li>
-                  <a href={`mailto:${EMAIL}`} className="text-link decoration-pink-muted">
+                  <a href={`mailto:${EMAIL}`} className="text-link decoration-ink">
                     Email
                   </a>
                 </li>

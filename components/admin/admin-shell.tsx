@@ -31,7 +31,7 @@ export function AdminShell({
                       className={
                         active === item.href
                           ? "border-b-2 border-pink-deep pb-1"
-                          : "text-[#5a5247] hover:text-pink-muted"
+                          : "text-[#5a5247] hover:text-charcoal"
                       }
                     >
                       {item.label}
@@ -42,7 +42,7 @@ export function AdminShell({
             </nav>
           </div>
           <div className="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.14em]">
-            <Link href="/writing" target="_blank" className="text-[#5a5247] hover:text-pink-muted">
+            <Link href="/writing" target="_blank" className="text-[#5a5247] hover:text-charcoal">
               View Journal ↗<span className="sr-only"> (opens in a new tab)</span>
             </Link>
             <SignOutButton />

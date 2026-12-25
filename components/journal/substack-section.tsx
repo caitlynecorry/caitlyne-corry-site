@@ -27,7 +27,7 @@ export async function SubstackSection() {
           href={substackUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-fit font-grotesk text-sm font-semibold underline underline-offset-4 hover:text-pink-muted"
+          className="w-fit font-grotesk text-sm font-semibold underline underline-offset-4 hover:text-charcoal"
         >
           Read more writing on Substack
           <span className="sr-only"> (opens in a new tab)</span>

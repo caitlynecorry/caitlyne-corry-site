@@ -20,7 +20,7 @@ export function WorkIndex() {
               rel="noreferrer"
               className="group flex items-baseline justify-between gap-4 py-4"
             >
-              <span className={`${rowLabel} group-hover:text-pink-muted`}>
+              <span className={`${rowLabel} group-hover:text-charcoal`}>
                 {entry.label}
                 <span className="sr-only">. {entry.note} (opens in a new tab)</span>
               </span>
@@ -34,7 +34,7 @@ export function WorkIndex() {
           ) : (
             <details className="group">
               <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4 py-4 marker:hidden [&::-webkit-details-marker]:hidden">
-                <span className={`${rowLabel} group-hover:text-pink-muted`}>{entry.label}</span>
+                <span className={`${rowLabel} group-hover:text-charcoal`}>{entry.label}</span>
                 <span
                   aria-hidden="true"
                   className="font-mono text-base transition-transform duration-300 group-open:rotate-45"
@@ -47,12 +47,12 @@ export function WorkIndex() {
                 <p className="flex flex-wrap gap-x-6 gap-y-2 font-grotesk text-[15px]">
                   <a
                     href={`mailto:${EMAIL}?subject=${encodeURIComponent(entry.subject)}`}
-                    className="text-link decoration-pink-muted"
+                    className="text-link decoration-ink"
                   >
                     Inquire
                   </a>
                   {entry.booking ? (
-                    <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="text-link decoration-pink-muted">
+                    <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="text-link decoration-ink">
                       Book a session<span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   ) : null}

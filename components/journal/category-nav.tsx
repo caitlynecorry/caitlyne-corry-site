@@ -27,7 +27,7 @@ export function CategoryNav({ active }: { active?: string }) {
                 className={
                   isActive
                     ? "border-b-2 border-pink-deep pb-1 text-ink"
-                    : "text-[#5a5247] transition-colors hover:text-pink-muted"
+                    : "text-[#5a5247] transition-colors hover:text-charcoal"
                 }
               >
                 {item.label}

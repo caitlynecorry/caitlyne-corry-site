@@ -69,7 +69,7 @@ export default async function AdminArticlesPage() {
                   </div>
                   <Link
                     href={`/admin/articles/${a.id}`}
-                    className="truncate font-grotesk text-xl font-semibold hover:text-pink-muted"
+                    className="truncate font-grotesk text-xl font-semibold hover:text-charcoal"
                   >
                     {a.title}
                   </Link>

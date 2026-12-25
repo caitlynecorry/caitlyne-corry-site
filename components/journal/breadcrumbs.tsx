@@ -30,7 +30,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                   </span>
                 ) : (
                   <>
-                    <Link href={item.href} className="hover:text-pink-muted">
+                    <Link href={item.href} className="hover:text-charcoal">
                       {item.label}
                     </Link>
                     <span aria-hidden="true">/</span>

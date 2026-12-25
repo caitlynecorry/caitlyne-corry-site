@@ -164,7 +164,7 @@ export default async function ArticlePage({ params }: Props) {
                 {related.map((a) => (
                   <li key={a.slug} className="border-b border-ink/15 first:border-t">
                     <Link href={`/writing/${a.slug}`} className="group flex items-baseline justify-between gap-6 py-5">
-                      <span className="font-grotesk text-[clamp(1.25rem,2vw,1.625rem)] font-medium tracking-[-0.015em] transition-colors group-hover:text-pink-muted">
+                      <span className="font-grotesk text-[clamp(1.25rem,2vw,1.625rem)] font-medium tracking-[-0.015em] transition-colors group-hover:text-charcoal">
                         {a.title}
                       </span>
                       <time dateTime={a.publishedAt} className="annotation hidden shrink-0 sm:inline">

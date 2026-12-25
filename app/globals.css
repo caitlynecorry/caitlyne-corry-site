@@ -80,7 +80,7 @@
   }
   .text-link:hover,
   .text-link:focus-visible {
-    @apply decoration-pink-muted;
+    @apply decoration-ink;
   }
 
   /* Small monospace annotations: page numbers, dates, section marks */
@@ -88,24 +88,9 @@
     @apply font-mono text-[11px] uppercase leading-none tracking-[0.16em] text-charcoal;
   }
 
-  /*
-   * Photographic treatment carried over from the original site.
-   * Any image inside .photo becomes monochrome and slightly translucent,
-   * so the surface behind it (pink or paper) shows through.
-   */
+  /* Photographs render exactly as supplied, with no tint or blend */
   .photo {
-    @apply relative overflow-hidden bg-pink;
-  }
-  .photo img {
-    filter: grayscale(1) contrast(1.06) brightness(1.04);
-    mix-blend-mode: multiply;
-    opacity: 0.86;
-  }
-  .photo-paper {
-    @apply bg-blush;
-  }
-  .photo-paper img {
-    opacity: 0.78;
+    @apply relative overflow-hidden;
   }
 
   /* Article body, shared by the admin editor, draft preview, and published article */
@@ -145,7 +130,7 @@
     margin-top: 0.8em;
   }
   .journal-prose a {
-    @apply underline decoration-pink-muted decoration-1 underline-offset-4 transition-colors hover:decoration-ink;
+    @apply underline decoration-ink/40 decoration-1 underline-offset-4 transition-colors hover:decoration-ink;
   }
   .journal-prose ul,
   .journal-prose ol {
@@ -198,7 +183,7 @@
     @apply ml-0.5 font-mono text-[0.62em] leading-none;
   }
   .journal-prose sup a {
-    @apply no-underline text-pink-muted hover:text-ink;
+    @apply no-underline text-charcoal hover:text-ink;
   }
   .journal-prose .footnotes {
     @apply mt-6 border-t border-ink/15 pt-6 text-[15px] leading-[1.6] text-charcoal;

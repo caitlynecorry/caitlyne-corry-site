@@ -105,7 +105,7 @@ export function ArticleEditor({ initial }: { initial: EditableArticle | null }) 
     >
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="flex flex-col gap-3">
-          <Link href="/admin" className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5a5247] hover:text-pink-muted">
+          <Link href="/admin" className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5a5247] hover:text-charcoal">
             ← All articles
           </Link>
           <h1 className="m-0 font-grotesk text-[clamp(30px,4vw,44px)] font-semibold leading-[1] tracking-[-0.02em]">

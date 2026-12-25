@@ -25,7 +25,7 @@ function Row({ article }: { article: ArticleSummary }) {
         {formatDate(article.publishedAt)}
       </time>
       <div className="col-span-12 md:col-span-6">
-        <h3 className="font-grotesk text-[clamp(1.5rem,2.6vw,2.125rem)] font-medium leading-[1.12] tracking-[-0.02em] transition-colors duration-300 group-hover:text-pink-muted">
+        <h3 className="font-grotesk text-[clamp(1.5rem,2.6vw,2.125rem)] font-medium leading-[1.12] tracking-[-0.02em] transition-colors duration-300 group-hover:text-charcoal">
           {article.title}
         </h3>
         {category ? <p className="annotation mt-3">{category.name}</p> : null}
@@ -129,7 +129,7 @@ export function JournalListing({
                 href={SOCIAL.substack.href}
                 target="_blank"
                 rel="noreferrer"
-                className="text-link mt-6 inline-block font-grotesk text-lg decoration-pink-muted"
+                className="text-link mt-6 inline-block font-grotesk text-lg decoration-ink"
               >
                 Read on Substack
                 <span className="sr-only"> (opens in a new tab)</span>
