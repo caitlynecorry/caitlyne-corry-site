@@ -53,6 +53,7 @@ export const WORK_ENTRIES: WorkEntry[] = [
     kind: "expand",
     detail: "Available to speak, teach, and facilitate learning for organizations, academic institutions, and professional audiences.",
     subject: "Speaking and education inquiry",
+    topic: "Speaking & Education",
   },
   {
     id: "collaborations",
@@ -61,6 +62,7 @@ export const WORK_ENTRIES: WorkEntry[] = [
     detail:
       "Editorial and strategic writing, curriculum development, organizational strategy, and human-centered program design.",
     subject: "Professional collaboration inquiry",
+    topic: "Consulting & Program Development",
   },
   {
     id: "private",
@@ -69,6 +71,7 @@ export const WORK_ENTRIES: WorkEntry[] = [
     detail:
       "Select individual and small-group sessions in nervous system education, experiential practice, and breathwork, in Seattle and online. Screening is required. This work complements therapy and does not replace it.",
     subject: "Private engagement inquiry",
+    topic: "Private Client Work",
     booking: true,
   },
 ];
