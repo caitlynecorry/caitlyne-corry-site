@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { EB_Garamond, Familjen_Grotesk, Space_Mono } from "next/font/google";
+import { EB_Garamond, Instrument_Sans, Space_Mono } from "next/font/google";
 import { IS_INDEXABLE, SITE_DESCRIPTION, SITE_NAME, SITE_STATEMENT, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const familjen = Familjen_Grotesk({
+// Stand-in for PP Neue Montreal until the licensed font files are available.
+const grotesk = Instrument_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
@@ -57,7 +58,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${familjen.variable} ${spaceMono.variable} ${ebGaramond.variable} scroll-smooth bg-paper`}>
+    <html lang="en" className={`${grotesk.variable} ${spaceMono.variable} ${ebGaramond.variable} scroll-smooth bg-paper`}>
       <body>{children}</body>
     </html>
   );
