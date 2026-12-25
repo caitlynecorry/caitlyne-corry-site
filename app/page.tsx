@@ -37,13 +37,13 @@ export default function HomePage() {
 
           <section
             aria-labelledby="intro"
-            className="animate-rise col-span-12 md:col-span-7 md:col-start-1 md:row-start-2 [animation-delay:180ms]"
+            className="animate-rise col-span-12 md:col-span-7 md:col-start-1 md:row-start-2 md:relative md:-top-7 [animation-delay:180ms]"
           >
             <h2 id="intro" className="mb-6 font-grotesk text-[26px] font-medium tracking-[-0.02em]">
               {INTRO.greeting.slice(0, INTRO.greeting.indexOf("I'm"))}
               <span className="text-pink-muted">{INTRO.greeting.slice(INTRO.greeting.indexOf("I'm"))}</span>
             </h2>
-            <div className="flex max-w-[34rem] flex-col gap-4 font-grotesk text-[17px] leading-[1.65]">
+            <div className="flex max-w-[34rem] flex-col gap-4 font-grotesk text-[17px] leading-[1.5]">
               {INTRO.paragraphs.map((p) => (
                 <p key={p} className="text-pretty">
                   {p}
