@@ -201,7 +201,7 @@ function build() {
     const delay = clock;
     clock += duration + PAUSE;
 
-    const heavy = stroke.isPeriod ? 15 : between(8.5, 10.5);
+    const heavy = stroke.isPeriod ? 24 : between(12, 14.5);
     const passes: PencilPass[] = [
       { d: smooth(jitter(stroke.points, 0.7)), width: heavy, opacity: 0.88 },
       { d: smooth(jitter(stroke.points, 1.6)), width: heavy * 0.6, opacity: 0.75 },

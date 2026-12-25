@@ -12,7 +12,7 @@ export function SiteHeader(_props: { active?: string } = {}) {
     <header className="relative z-20 mx-auto flex w-full max-w-page items-center justify-between gap-6 px-6 pb-2 pt-5 md:px-12 md:pt-6">
       <Link
         href="/"
-        className="block w-[min(100%,780px)]"
+        className="block w-[min(100%,300px)]"
         aria-label="Caitlyne Corry, home"
       >
         <svg
