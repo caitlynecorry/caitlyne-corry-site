@@ -1,5 +1,3 @@
-import { BOOKING_URL } from "@/lib/site";
-
 export const JOURNAL_AUTHOR = "Caitlyne Corry";
 
 export const CATEGORIES = [
@@ -69,7 +67,6 @@ export const RESERVED_SLUGS = ["category", "rss", "feed", "admin"];
 /** Pages offered as quick internal links in the article editor. */
 export const INTERNAL_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Book a session", href: BOOKING_URL },
 ];
 
 export type ArticleSummary = {
