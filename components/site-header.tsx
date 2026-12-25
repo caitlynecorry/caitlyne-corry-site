@@ -6,7 +6,7 @@ export function SiteHeader(_props: { active?: string } = {}) {
     <header className="relative z-20 mx-auto flex w-full max-w-page items-center justify-between gap-6 px-6 pb-4 pt-7 md:px-12 md:pt-9">
       <Link
         href="/"
-        className="font-grotesk text-[17px] font-medium tracking-[-0.01em] text-ink"
+        className="annotation"
         aria-label="Caitlyne Corry, home"
       >
         <span className="whitespace-nowrap">
