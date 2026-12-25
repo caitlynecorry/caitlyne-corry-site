@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Familjen_Grotesk, Space_Mono } from "next/font/google";
+import { EB_Garamond, Familjen_Grotesk, Space_Mono } from "next/font/google";
 import { IS_INDEXABLE, SITE_DESCRIPTION, SITE_NAME, SITE_STATEMENT, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -15,6 +15,14 @@ const spaceMono = Space_Mono({
   subsets: ["latin"],
   weight: ["400", "700"],
   variable: "--font-mono",
+  display: "swap",
+});
+
+const ebGaramond = EB_Garamond({
+  subsets: ["latin"],
+  weight: "500",
+  style: "normal",
+  variable: "--font-garamond",
   display: "swap",
 });
 
@@ -49,7 +57,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${familjen.variable} ${spaceMono.variable} scroll-smooth bg-paper`}>
+    <html lang="en" className={`${familjen.variable} ${spaceMono.variable} ${ebGaramond.variable} scroll-smooth bg-paper`}>
       <body>{children}</body>
     </html>
   );
