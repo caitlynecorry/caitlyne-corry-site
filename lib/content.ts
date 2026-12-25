@@ -6,8 +6,8 @@ export const INTRO = {
   greeting: "Hi, I'm Caitlyne.",
   paragraphs: [
     "I'm a writer, speaker, and student at the University of Washington.",
-    "My work explores human behavior, the complexities of lived experience, and the power of language to influence how we think.",
-    "My professional work spans SEO and content writing, executive communication, education, strategic communication, and program development.",
+    "My work draws from psychology, literature, and philosophy, with an emphasis on the power of language to shape how we think and communicate.",
+    "I work with individuals, brands, and organizations to articulate ideas, communicate with clarity, and connect with their audiences through SEO and content writing, executive communication, and educational program development.",
   ],
   closing: "Perpetually a student.",
 };
