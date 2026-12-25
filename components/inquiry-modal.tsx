@@ -5,7 +5,7 @@ import { useFormState, useFormStatus } from "react-dom";
 import { submitInquiry, type InquiryState } from "@/app/actions/inquiry";
 import { INQUIRY_TOPICS } from "@/lib/content";
 
-const InquiryContext = createContext<{ open: () => void } | null>(null);
+const InquiryContext = createContext<{ open: (topic?: string) => void } | null>(null);
 
 const labelClass = "annotation";
 const fieldClass =
@@ -18,11 +18,15 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
   const sentRef = useRef(false);
   const [formKey, setFormKey] = useState(0);
 
-  const open = useCallback(() => {
+  const open = useCallback((topic?: string) => {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
     triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     dialog.showModal();
+    if (topic) {
+      const select = dialog.querySelector<HTMLSelectElement>("select[name=topic]");
+      if (select) select.value = topic;
+    }
     document.documentElement.style.overflow = "hidden";
     dialog.querySelector<HTMLElement>("input[name=name]")?.focus();
   }, []);
@@ -223,10 +227,16 @@ function SubmitButton() {
   );
 }
 
-export function WorkWithMeButton({ className = "text-link decoration-ink" }: { className?: string }) {
+export function WorkWithMeButton({
+  className = "text-link decoration-ink",
+  topic,
+}: {
+  className?: string;
+  topic?: string;
+}) {
   const context = useContext(InquiryContext);
   return (
-    <button type="button" onClick={context?.open} aria-haspopup="dialog" className={className}>
+    <button type="button" onClick={() => context?.open(topic)} aria-haspopup="dialog" className={className}>
       Work With Me
     </button>
   );

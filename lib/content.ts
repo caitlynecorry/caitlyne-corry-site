@@ -7,14 +7,29 @@ export const INTRO = {
   paragraphs: [
     "I'm a writer, speaker, and student at the University of Washington.",
     "My work explores human behavior, the complexities of lived experience, and the power of language to influence how we think.",
-    "My professional experience spans SEO and content writing, strategic communication, education, and program development. I work with individuals, brands, and organizations to translate ideas into compelling content and meaningful experiences.",
+    "My professional work spans SEO and content writing, executive communication, education, strategic communication, and program development.",
   ],
   closing: "Perpetually a student.",
 };
 
 export type WorkEntry =
   | { id: string; label: string; kind: "link"; href: string; note: string }
-  | { id: string; label: string; kind: "expand"; detail: string; subject: string; booking?: boolean };
+  | {
+      id: string;
+      label: string;
+      kind: "expand";
+      detail: string;
+      subject: string;
+      booking?: boolean;
+      /** Longer description shown after `detail`. */
+      body?: string;
+      /** A short list introduced by a line of text. */
+      focus?: { intro: string; items: string[] };
+      /** Final line shown above the call to action. */
+      closing?: string;
+      /** Inquiry topic the form should preselect when opened from this entry. */
+      topic?: string;
+    };
 
 export const WORK_ENTRIES: WorkEntry[] = [
   {
@@ -23,6 +38,27 @@ export const WORK_ENTRIES: WorkEntry[] = [
     kind: "link",
     href: "https://caitlynecorry.substack.com/",
     note: "Undeniably Mine, on Substack",
+  },
+  {
+    id: "executive",
+    label: "Executive Communication",
+    kind: "expand",
+    detail: "Helping leaders think clearly, speak deliberately, and communicate with conviction.",
+    body: "An individualized approach to public speaking, executive presence, and high-stakes communication that integrates language, psychology, and somatic awareness.",
+    focus: {
+      intro: "Areas of focus include:",
+      items: [
+        "Public speaking and presentation coaching",
+        "Executive presence and leadership communication",
+        "Speechwriting and keynote development",
+        "Storytelling and persuasive communication",
+        "Managing performance anxiety",
+        "Vocal delivery, pacing, and nonverbal communication",
+      ],
+    },
+    closing: "Available for individual coaching and organizational engagements.",
+    subject: "Executive communication inquiry",
+    topic: "Executive Communication",
   },
   {
     id: "speaking",
@@ -52,6 +88,7 @@ export const WORK_ENTRIES: WorkEntry[] = [
 
 export const INQUIRY_TOPICS = [
   "Writing & Editorial",
+  "Executive Communication",
   "Speaking & Education",
   "Consulting & Program Development",
   "Private Client Work",
