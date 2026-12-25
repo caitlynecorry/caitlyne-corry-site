@@ -1,5 +1,6 @@
+import { WorkWithMeButton } from "@/components/inquiry-modal";
 import { WORK_ENTRIES } from "@/lib/content";
-import { BOOKING_URL, EMAIL } from "@/lib/site";
+import { BOOKING_URL } from "@/lib/site";
 
 const rowLabel =
   "font-grotesk text-[clamp(1.35rem,1.9vw,1.75rem)] font-medium leading-tight tracking-[-0.02em] transition-colors duration-300";
@@ -45,12 +46,7 @@ export function WorkIndex() {
               <div className="animate-rise flex max-w-measure flex-col gap-4 pb-6 pr-8">
                 <p className="text-pretty font-grotesk text-[16px] leading-relaxed text-charcoal">{entry.detail}</p>
                 <p className="flex flex-wrap gap-x-6 gap-y-2 font-grotesk text-[15px]">
-                  <a
-                    href={`mailto:${EMAIL}?subject=${encodeURIComponent(entry.subject)}`}
-                    className="text-link decoration-ink"
-                  >
-                    Inquire
-                  </a>
+                  <WorkWithMeButton />
                   {entry.booking ? (
                     <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="text-link decoration-ink">
                       Book a session<span className="sr-only"> (opens in a new tab)</span>

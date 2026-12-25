@@ -33,6 +33,7 @@ export const inquiries = pgTable("inquiries", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
   email: text("email").notNull(),
+  organization: text("organization"),
   topic: text("topic").notNull(),
   message: text("message").notNull(),
   createdAt: timestamp("createdAt").notNull().defaultNow(),

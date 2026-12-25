@@ -21,7 +21,7 @@ export type WorkEntry =
 export const WORK_ENTRIES: WorkEntry[] = [
   {
     id: "writing",
-    label: "Writing & Essays",
+    label: "Writing & Editorial",
     kind: "link",
     href: "https://caitlynecorry.substack.com/",
     note: "Undeniably Mine, on Substack",
@@ -35,7 +35,7 @@ export const WORK_ENTRIES: WorkEntry[] = [
   },
   {
     id: "collaborations",
-    label: "Professional Collaborations",
+    label: "Consulting & Program Development",
     kind: "expand",
     detail:
       "Editorial and strategic writing, curriculum development, organizational strategy, and human-centered program design.",
@@ -43,7 +43,7 @@ export const WORK_ENTRIES: WorkEntry[] = [
   },
   {
     id: "private",
-    label: "Private Engagements",
+    label: "Private Client Work",
     kind: "expand",
     detail:
       "Select individual and small-group sessions in nervous system education, experiential practice, and breathwork, in Seattle and online. Screening is required. This work complements therapy and does not replace it.",
@@ -51,3 +51,11 @@ export const WORK_ENTRIES: WorkEntry[] = [
     booking: true,
   },
 ];
+
+export const INQUIRY_TOPICS = [
+  "Writing & Editorial",
+  "Speaking & Education",
+  "Consulting & Program Development",
+  "Private Client Work",
+  "Other",
+] as const;

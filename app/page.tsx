@@ -1,3 +1,4 @@
+import { InquiryProvider } from "@/components/inquiry-modal";
 import { Photo } from "@/components/photo";
 import { SiteHeader } from "@/components/site-header";
 import { WorkIndex } from "@/components/work-index";
@@ -13,7 +14,7 @@ export const metadata = pageMetadata({
 
 export default function HomePage() {
   return (
-    <>
+    <InquiryProvider>
       <SiteHeader />
       <main id="main" className="relative overflow-x-clip">
         <div className="relative mx-auto grid max-w-page grid-cols-12 gap-x-6 gap-y-14 px-6 pb-20 pt-8 md:grid-rows-[auto_auto_1fr] md:gap-y-12 md:px-12 md:pb-24 md:pt-12">
@@ -57,7 +58,7 @@ export default function HomePage() {
           >
             <div className="flex flex-col gap-4">
               <h2 id="work" className="annotation">
-                Explore my work
+                Work With Me
               </h2>
               <WorkIndex />
             </div>
@@ -90,6 +91,6 @@ export default function HomePage() {
           </p>
         </div>
       </main>
-    </>
+    </InquiryProvider>
   );
 }
