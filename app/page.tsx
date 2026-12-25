@@ -37,7 +37,7 @@ export default function HomePage() {
 
           <section
             aria-labelledby="intro"
-            className="animate-rise col-span-12 md:col-span-7 md:col-start-1 md:row-start-2 md:relative md:-top-[46px] [animation-delay:180ms]"
+            className="animate-rise col-span-12 md:col-span-7 md:col-start-1 md:row-start-2 md:relative xl:-top-[46px] [animation-delay:180ms]"
           >
             <h2 id="intro" className="mb-6 font-grotesk text-[26px] font-medium tracking-[-0.02em]">
               {INTRO.greeting.slice(0, INTRO.greeting.indexOf("I'm"))}
