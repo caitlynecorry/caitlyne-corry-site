@@ -5,11 +5,9 @@
 export const INTRO = {
   greeting: "Hi, I'm Caitlyne.",
   paragraphs: [
-    "I'm a writer, speaker, and undergraduate student at the University of Washington with an insatiable curiosity about human nature.",
-    "My interests lie at the intersection of psychology, literature, philosophy, and human behavior, particularly the ways in which language, experience, and perception shape who we become.",
-    "My professional background spans education, program development, strategic communication, and experiential practice.",
-    "I'm interested in the power of writing and language to challenge assumptions, influence perspectives, and provoke meaningful thought.",
-    "Above all, I'm interested in asking better questions.",
+    "I'm a writer, speaker, and student at the University of Washington.",
+    "My work explores human behavior, the complexities of lived experience, and the power of language to influence how we think.",
+    "Professionally, I bring these interests into writing, education, strategic communication, and program development.",
   ],
   closing: "Perpetually a student.",
 };
