@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { EB_Garamond, Instrument_Sans, Space_Mono } from "next/font/google";
+import { EB_Garamond, Hanken_Grotesk, Space_Mono } from "next/font/google";
 import { IS_INDEXABLE, SITE_DESCRIPTION, SITE_NAME, SITE_STATEMENT, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Stand-in for PP Neue Montreal until the licensed font files are available.
-const grotesk = Instrument_Sans({
+const grotesk = Hanken_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
