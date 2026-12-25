@@ -86,7 +86,7 @@ export default function HomePage() {
             </div>
           </section>
 
-          <p className="col-span-12 self-end font-grotesk text-[clamp(1.75rem,3.6vw,3.25rem)] font-medium italic leading-none tracking-[-0.03em] md:col-span-7 md:col-start-2 md:row-start-3">
+          <p className="col-span-12 self-end font-grotesk text-[clamp(1.5rem,3.06vw,2.76rem)] font-medium italic leading-none tracking-[-0.03em] md:col-span-7 md:col-start-1 md:row-start-3">
             {INTRO.closing}
           </p>
         </div>
