@@ -1,6 +1,6 @@
 "use server";
 
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 import { pool } from "@/lib/db";
 import { INQUIRY_TOPICS } from "@/lib/content";
 import { EMAIL } from "@/lib/site";
@@ -63,24 +63,25 @@ export async function submitInquiry(_prev: InquiryState, formData: FormData): Pr
     console.error("Inquiry could not be saved", error);
   }
 
-  const user = process.env.GMAIL_USER?.trim();
-  const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
-  if (!user || !pass) {
-    console.error("Inquiry email is not configured: set GMAIL_USER and GMAIL_APP_PASSWORD.");
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const domain = process.env.RESEND_EMAIL_DOMAIN?.trim();
+  if (!apiKey || !domain) {
+    console.error("Inquiry email is not configured: set RESEND_API_KEY and RESEND_EMAIL_DOMAIN.");
     return { status: "error", message: `Your inquiry could not be sent. Please email ${EMAIL} directly.` };
   }
 
   try {
-    const transporter = nodemailer.createTransport({ service: "gmail", auth: { user, pass } });
+    const resend = new Resend(apiKey);
     const safeName = stripLineBreaks(name);
-    await transporter.sendMail({
-      from: `"Caitlyne Corry website" <${user}>`,
+    const { error } = await resend.emails.send({
+      from: `Caitlyne Corry website <inquiries@${domain}>`,
       to: EMAIL,
-      replyTo: `"${safeName.replace(/"/g, "")}" <${email}>`,
+      replyTo: `${safeName.replace(/["<>]/g, "")} <${email}>`,
       subject: `${topic}: ${safeName}`,
       text: `${message}\n\nFrom: ${safeName} <${email}>${organization ? `\nOrganization: ${stripLineBreaks(organization)}` : ""}\nNature of inquiry: ${topic}`,
       html: `<p>${escapeHtml(message).replace(/\n/g, "<br>")}</p><hr><p>From: ${escapeHtml(safeName)} &lt;${escapeHtml(email)}&gt;${organization ? `<br>Organization: ${escapeHtml(organization)}` : ""}<br>Nature of inquiry: ${escapeHtml(topic)}</p>`,
     });
+    if (error) throw new Error(`${error.name}: ${error.message}`);
   } catch (error) {
     console.error("Inquiry email failed", error);
     return { status: "error", message: `Your inquiry could not be sent. Please try again, or email ${EMAIL} directly.` };
