@@ -38,7 +38,7 @@ export function pageMetadata({
   path: string;
 }): Metadata {
   return {
-    title: { absolute: title },
+    title: { absolute: SITE_NAME },
     description,
     alternates: { canonical: path },
     openGraph: {

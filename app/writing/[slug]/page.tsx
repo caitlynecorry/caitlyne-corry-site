@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : [{ url: "/og.png", width: 1200, height: 630, alt: SITE_NAME }];
 
   return {
-    title: { absolute: title },
+    title: { absolute: SITE_NAME },
     description,
     alternates: { canonical: path },
     authors: [{ name: JOURNAL_AUTHOR, url: `${SITE_URL}` }],

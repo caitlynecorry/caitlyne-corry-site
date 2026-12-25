@@ -30,8 +30,8 @@ const ebGaramond = EB_Garamond({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | ${SITE_STATEMENT}`,
-    template: "%s | Caitlyne Corry",
+    default: SITE_NAME,
+    template: SITE_NAME,
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
@@ -44,8 +44,13 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
   icons: {
-    icon: [{ url: "/favicon.ico", sizes: "32x32" }],
-    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   robots: IS_INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
 };
