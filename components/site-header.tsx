@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { BrandMark } from "@/components/brand-mark";
 
 /** Wordmark left, the single-line face mark right. The site has one page, so there is no navigation. */
 export function SiteHeader(_props: { active?: string } = {}) {
@@ -14,7 +13,6 @@ export function SiteHeader(_props: { active?: string } = {}) {
           caitlyne corry<span className="text-pink-muted">.</span>
         </span>
       </Link>
-      <BrandMark className="h-10 w-10 text-ink" title="Caitlyne Corry, profile mark" />
     </header>
   );
 }

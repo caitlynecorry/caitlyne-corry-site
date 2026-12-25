@@ -35,10 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "32x32" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/favicon.ico", sizes: "32x32" }],
     apple: "/apple-touch-icon.png",
   },
   robots: IS_INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },

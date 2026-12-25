@@ -1,19 +1,15 @@
 import Link from "next/link";
-import { BrandMark } from "@/components/brand-mark";
 import { EMAIL, SOCIAL } from "@/lib/site";
 
 export function SiteFooter({ folio }: { folio?: string }) {
   return (
     <footer className="mx-auto w-full max-w-page px-6 pb-10 md:px-12">
       <div className="flex flex-col gap-8 border-t border-ink/15 pt-8 md:flex-row md:items-end md:justify-between">
-        <div className="flex items-end gap-4">
-          <BrandMark className="h-9 w-9 text-ink" />
-          <p className="font-grotesk text-[15px] leading-snug text-charcoal">
-            Caitlyne Corry
-            <br />
-            Seattle, Washington
-          </p>
-        </div>
+        <p className="font-grotesk text-[15px] leading-snug text-charcoal">
+          Caitlyne Corry
+          <br />
+          Seattle, Washington
+        </p>
 
         <ul className="flex flex-wrap gap-x-6 gap-y-2 font-grotesk text-[15px]">
           <li>
