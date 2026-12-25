@@ -19,7 +19,7 @@ export default function HomePage() {
       <main id="main" className="relative overflow-x-clip">
         <div className="relative mx-auto grid max-w-page grid-cols-12 gap-x-6 gap-y-14 px-6 pb-20 pt-8 md:grid-rows-[auto_auto_1fr] md:gap-y-12 md:px-12 md:pb-24 md:pt-12">
           <div className="col-span-12 md:col-span-8 md:row-start-1">
-            <h1 className="animate-rise text-balance font-grotesk text-[clamp(2.25rem,5vw,4.5rem)] font-medium leading-[0.98] tracking-[-0.035em] [animation-delay:120ms]">
+            <h1 className="animate-rise text-balance font-grotesk text-[clamp(1.75rem,3.4vw,3rem)] font-medium leading-[0.98] tracking-[-0.035em] [animation-delay:120ms]">
               <span className="sr-only">Caitlyne Corry. </span>
               An ongoing examination of the human condition.
             </h1>
